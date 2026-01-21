@@ -1,0 +1,50 @@
+<div class="books-container">
+  <div class="books-header">
+    <h1>📚 Library Books Collection</h1>
+    <p class="header-subtitle">Explore our collection of classic and contemporary literature</p>
+  </div>
+
+  <div class="books-grid">
+    <div *ngFor="let book of books" class="book-card" [class.issued]="book.issued">
+      <div class="book-image-container">
+        <img [src]="book.image" [alt]="book.title" class="book-image">
+        <div class="book-status-badge" *ngIf="book.issued">
+          <span>📌 ISSUED</span>
+        </div>
+      </div>
+
+      <div class="book-content">
+        <h3 class="book-title">{{ book.title }}</h3>
+        <p class="book-author">by {{ book.author }}</p>
+        <p class="book-description">{{ book.description }}</p>
+        
+        <div class="book-info">
+          <span class="book-year">📅 {{ book.year }}</span>
+          <span class="book-isbn">ISBN: {{ book.isbn }}</span>
+        </div>
+
+        <div class="book-actions">
+          <button 
+            *ngIf="!book.issued" 
+            class="btn btn-issue" 
+            (click)="issueBook(book)">
+            📤 Issue Book
+          </button>
+
+          <div *ngIf="book.issued" class="issued-section">
+            <div class="deadline-info">
+              <span class="deadline-label">📆 Deadline:</span>
+              <span class="deadline-date">{{ book.deadline }}</span>
+              <span class="days-remaining" [class.urgent]="getDaysRemaining(book.deadline!) <= 2">
+                ({{ getDaysRemaining(book.deadline!) }} days left)
+              </span>
+            </div>
+            <button class="btn btn-return" (click)="returnBook(book)">
+              🔄 Return Book
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
